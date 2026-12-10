@@ -13,7 +13,7 @@ const PRINCIPAL = [
 ]
 
 const FECHAMENTO = [
-  { to: '/fechamentos', icon: 'ti-folders', label: 'Fechamentos' },
+  { to: '/fechamentos', icon: 'ti-folders', label: 'Período de fechamento' },
   { to: '/documentos', icon: 'ti-file-check', label: 'Documentos Recebidos' },
   { to: '/consulta', icon: 'ti-file-search', label: 'Consulta de Lançamentos' },
   { to: '/razao', icon: 'ti-file-import', label: 'Importar Razão' },
