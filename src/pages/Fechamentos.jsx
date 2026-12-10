@@ -498,8 +498,8 @@ function Wrapper({ children }) {
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-        <h1 style={{ fontSize: 22, fontWeight: 500, margin: 0 }}>Fechamento Contábil</h1>
-        <InfoTela titulo="Fechamento Contábil">Abre e acompanha a competência de fechamento de cada cliente. É o <b>contexto</b> (mês/ano) em que as demais telas de fechamento operam.</InfoTela>
+        <h1 style={{ fontSize: 22, fontWeight: 500, margin: 0 }}>Período de fechamento</h1>
+        <InfoTela titulo="Período de fechamento">Abre e acompanha a competência de fechamento de cada cliente. É o <b>contexto</b> (mês/ano) em que as demais telas de fechamento operam.</InfoTela>
       </div>
       {children}
     </div>

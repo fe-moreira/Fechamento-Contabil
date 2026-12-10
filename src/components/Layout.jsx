@@ -323,7 +323,7 @@ function GateFechamento({ empresaId }) {
             ? 'As funções (importar razão, documentos, conciliação, relatórios…) só funcionam com um fechamento aberto. Escolha um fechamento existente ou crie um novo.'
             : 'Selecione uma empresa no menu lateral e abra um fechamento.'}
         </p>
-        <Link to="/fechamentos" className="btn"><i className="ti ti-calendar-plus" /> Ir para Fechamentos</Link>
+        <Link to="/fechamentos" className="btn"><i className="ti ti-calendar-plus" /> Ir para Período de fechamento</Link>
       </div>
     </div>
   )
