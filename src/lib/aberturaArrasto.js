@@ -53,7 +53,11 @@ function lerHistorico(h) {
   const mPosNf = s.match(/\bNF\.?\s*(?:N[ºo°.]*\s*)?\d{1,9}[\s.\-–—]+(.+)$/i)
   const posNfNome = mPosNf ? mPosNf[1].trim() : ''
   const posNfOk = posNfNome.replace(/[^A-Za-zÀ-ÿ]/g, '').length >= 3 && !/^(?:RECLASSIFICA|ESTORNO|JUROS|MULTA|DESCONTO|TRANSFER|APLICA|RESGATE|BAIXA|ENCERRAMENTO|APURA)/i.test(posNfNome)
-  if (corpoSoTipoConta && posNfOk) {
+  // Sem NOME antes da NF: o Conta Azul manda o cliente DEPOIS do número ("VALOR REF. NF NF 339 -
+  // UNIDAS LOCADORA S.A."); como o corpo é cortado no primeiro " NF", sobra só "VALOR REF." (sem
+  // nome). Nesse caso o cliente real vem no mPosNf, igual ao caso de "tipo de conta".
+  const semNomeAntesNf = corpo.replace(/^\s*VALOR\s+REF(?:ERENTE)?\.?\s*(?:A\s+)?/i, '').replace(/[^A-Za-zÀ-ÿ]/g, ' ').trim().length < 3
+  if ((corpoSoTipoConta || semNomeAntesNf) && posNfOk) {
     entidade = tiraSufixo(posNfNome); ident = true
   } else if (mRec) {
     entidade = tiraSufixo(mRec[1].trim()); ident = true
